@@ -31,3 +31,4 @@ for participant in "${participant_list[@]}"; do # for each participant
         "${paths_main}/23_funcMT_participant_pyAFQ202dev_gpu_wmgmi.sbatch"
   done
 done
+
