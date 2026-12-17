@@ -22,10 +22,8 @@ def main(dwi_data_file, bval_file, bvec_file, t1_file, template_dir, participant
   distance_threshold = 3
   length_threshold = 4
   bundles = abd.BundleDict({
-    "L_MT": {
-      "include": [
-          op.join(template_dir, 'functional_vol_roi', participant, participant+'_hemi-L_space-ACPC_label-MT_mask_dilated.nii.gz'),
-          ],
+  "L_MT": {
+    "start": op.join(template_dir, 'functional_vol_roi', participant, participant+'_hemi-R_space-ACPC_label-MT_mask_dilated.nii.gz'),
       # "exclude": [
       #     template_dir + 'SLFt_roi2_L.nii.gz'],
 
@@ -37,8 +35,7 @@ def main(dwi_data_file, bval_file, bvec_file, t1_file, template_dir, participant
           "distance_threshold": distance_threshold}
   },
   "R_MT": {
-      "include": [
-          op.join(template_dir, 'functional_vol_roi', participant, participant+'_hemi-R_space-ACPC_label-MT_mask_dilated.nii.gz')],
+      "start": op.join(template_dir, 'functional_vol_roi', participant, participant+'_hemi-R_space-ACPC_label-MT_mask_dilated.nii.gz'),
       # "exclude": [
       #     template_dir + 'SLFt_roi2_L.nii.gz'],
 
@@ -65,8 +62,8 @@ def main(dwi_data_file, bval_file, bvec_file, t1_file, template_dir, participant
     "n_seeds": 2000000,
     "random_seeds": True, 
     "seed_mask": RoiImage(
-            use_waypoints=True,
-            use_endpoints=False,
+            use_waypoints=False,
+            use_endpoints=True,
             only_wmgmi=True), 
     "trx": True
   }
